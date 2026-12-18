@@ -363,13 +363,13 @@ button{font:inherit;color:inherit}
 <div class="auth-gate" id="authGate" dir="rtl" lang="ar">
   <div class="auth-box">
     <div class="who"><span class="avatar"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></span><div class="who-t"><b>DUTCH</b><span>تسجيل الدخول لنظام المصنع</span></div></div>
-    <p id="authSub">اكتب الإيميل المصرح له وهنبعتلك كود دخول من 6 أرقام.</p>
+    <p id="authSub">سجل دخول بحساب Google أو بالإيميل وكلمة المرور.</p>
+    <button class="btn" id="googleBtn" type="button">الدخول بحساب Google</button>
     <form id="authForm" class="inv" autocomplete="on" novalidate>
       <label class="fld" id="emailWrap"><span>البريد الإلكتروني</span><input class="in" id="authEmail" type="email" inputmode="email" placeholder="name@gmail.com" dir="ltr" required></label>
-      <label class="fld" id="otpWrap" hidden><span>كود الدخول (من الإيميل)</span><input class="in" id="authOtp" inputmode="numeric" maxlength="8" placeholder="123456" dir="ltr"></label>
+      <label class="fld" id="passWrap"><span>كلمة المرور</span><input class="in" id="authPass" type="password" placeholder="••••••••" dir="ltr"></label>
       <div class="msg" id="authMsg" role="status"></div>
-      <button class="btn" id="authBtn" type="submit">إرسال كود الدخول</button>
-      <button class="btn ghost" id="authBack" type="button" hidden>تغيير الإيميل</button>
+      <button class="btn ghost" id="authBtn" type="submit">دخول بكلمة المرور</button>
     </form>
   </div>
 </div>
@@ -2237,7 +2237,6 @@ button{font:inherit;color:inherit}
   syncTaskbar();
 
   /* ---------- auth bootstrap ---------- */
-  var authStep = 'email', authEmailVal = '';
   function authSay(t, cls){ var m = $('#authMsg'); m.textContent = t || ''; m.className = 'msg ' + (cls || ''); }
   function showAuth(){ $('#authGate').hidden = false; $('#appShell').hidden = true; }
   async function enterApp(session){
@@ -2259,42 +2258,33 @@ button{font:inherit;color:inherit}
     try { await loadAll(); }
     catch(e){ $('#dbStatus').textContent = 'خطأ في تحميل البيانات: ' + (e.message || e); }
   }
-  $('#authBack').addEventListener('click', function(){
-    authStep = 'email';
-    $('#otpWrap').hidden = true; $('#authBack').hidden = true;
-    $('#authEmail').disabled = false; $('#authOtp').value = '';
-    $('#authBtn').textContent = 'إرسال كود الدخول';
+  $('#googleBtn').addEventListener('click', async function(){
     authSay('');
+    var res = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin } });
+    if (res.error) authSay(res.error.message || 'حصل خطأ في الدخول بـ Google.', 'err');
   });
   $('#authForm').addEventListener('submit', async function(e){
     e.preventDefault();
     var btn = $('#authBtn'); btn.disabled = true; authSay('');
     try {
-      if (authStep === 'email'){
-        var em = $('#authEmail').value.trim().toLowerCase();
-        if (!em || em.indexOf('@') < 1){ authSay('اكتب إيميل صحيح.', 'err'); return; }
-        var res = await sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: true, emailRedirectTo: location.origin } });
-        if (res.error) throw res.error;
-        authEmailVal = em; authStep = 'otp';
-        $('#authEmail').disabled = true; $('#otpWrap').hidden = false; $('#authBack').hidden = false;
-        $('#authBtn').textContent = 'تأكيد الكود والدخول';
-        authSay('بعتنالك كود الدخول على ' + em + ' (راجع الـ Inbox أو الـ Spam).', 'ok');
-        $('#authOtp').focus();
-      } else {
-        var code = $('#authOtp').value.trim();
-        if (!code){ authSay('اكتب الكود اللي وصلك على الإيميل.', 'err'); return; }
-        var vr = await sb.auth.verifyOtp({ email: authEmailVal, token: code, type: 'email' });
-        if (vr.error) throw vr.error;
-        await enterApp(vr.data.session);
-      }
+      var em = $('#authEmail').value.trim().toLowerCase();
+      var pw = $('#authPass').value;
+      if (!em || em.indexOf('@') < 1){ authSay('اكتب إيميل صحيح.', 'err'); return; }
+      if (!pw){ authSay('اكتب كلمة المرور.', 'err'); return; }
+      var res = await sb.auth.signInWithPassword({ email: em, password: pw });
+      if (res.error) throw res.error;
+      await enterApp(res.data.session);
     } catch(err){
-      authSay(err.message || 'حصل خطأ، جرّب تاني.', 'err');
+      authSay(err.message || 'بيانات الدخول غير صحيحة.', 'err');
     } finally { btn.disabled = false; }
   });
   $('#signOutBtn').addEventListener('click', async function(){
     await sb.auth.signOut();
     Object.keys(wins).slice().forEach(closeWin);
     showAuth();
+  });
+  sb.auth.onAuthStateChange(function(ev, session){
+    if (ev === 'SIGNED_IN' && session && !$('#authGate').hidden) enterApp(session);
   });
   sb.auth.getSession().then(function(r){
     if (r.data && r.data.session) enterApp(r.data.session);
