@@ -2273,7 +2273,7 @@ button{font:inherit;color:inherit}
       if (authStep === 'email'){
         var em = $('#authEmail').value.trim().toLowerCase();
         if (!em || em.indexOf('@') < 1){ authSay('اكتب إيميل صحيح.', 'err'); return; }
-        var res = await sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: true } });
+        var res = await sb.auth.signInWithOtp({ email: em, options: { shouldCreateUser: true, emailRedirectTo: location.origin } });
         if (res.error) throw res.error;
         authEmailVal = em; authStep = 'otp';
         $('#authEmail').disabled = true; $('#otpWrap').hidden = false; $('#authBack').hidden = false;
