@@ -17,20 +17,20 @@
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0A0A0A; --card:#151515; --ink:#F4F4F2; --muted:#9A9A97; --line:#262625; --soft:#1F1F1E; --bar:rgba(10,10,10,.88);
+    --bg:#111318; --card:#191D24; --ink:#F1F3F5; --muted:#949CA6; --line:#282E38; --soft:#212630; --bar:rgba(17,19,24,.90);
     --lime-bg:rgba(180,240,78,.13); --lime-fg:#BFF35A; --lime-line:rgba(180,240,78,.35); --lseg-bg:rgba(255,255,255,.07); --lseg-on-bg:#B4F04E; --lseg-on-fg:#0B0B0B;
-    --red:#FF7276; --red-bg:rgba(255,90,95,.12); --red-line:rgba(255,90,95,.3);
+    --red:#FF7276; --red-bg:rgba(255,90,95,.14); --red-line:rgba(255,90,95,.34);
     --yel:#FFD23F; --yel-bg:rgba(255,210,63,.12); --yel-line:rgba(255,210,63,.3);
-    --shadow:0 18px 40px -14px rgba(0,0,0,.7);
+    --shadow:0 18px 40px -14px rgba(0,0,0,.65);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0A0A0A; --card:#151515; --ink:#F4F4F2; --muted:#9A9A97; --line:#262625; --soft:#1F1F1E; --bar:rgba(10,10,10,.88);
+  --bg:#111318; --card:#191D24; --ink:#F1F3F5; --muted:#949CA6; --line:#282E38; --soft:#212630; --bar:rgba(17,19,24,.90);
   --lime-bg:rgba(180,240,78,.13); --lime-fg:#BFF35A; --lime-line:rgba(180,240,78,.35); --lseg-bg:rgba(255,255,255,.07); --lseg-on-bg:#B4F04E; --lseg-on-fg:#0B0B0B;
-  --red:#FF7276; --red-bg:rgba(255,90,95,.12); --red-line:rgba(255,90,95,.3);
+  --red:#FF7276; --red-bg:rgba(255,90,95,.14); --red-line:rgba(255,90,95,.34);
   --yel:#FFD23F; --yel-bg:rgba(255,210,63,.12); --yel-line:rgba(255,210,63,.3);
-  --shadow:0 18px 40px -14px rgba(0,0,0,.7);
+  --shadow:0 18px 40px -14px rgba(0,0,0,.65);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -47,12 +47,17 @@ button{font:inherit;color:inherit}
 
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.who{display:flex;align-items:center;gap:12px;min-width:0}
-.avatar{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.who-wrap{position:relative;min-width:0}
+.who{display:flex;align-items:center;gap:12px;min-width:0;background:none;border:0;padding:4px;border-radius:18px;cursor:pointer;text-align:right}
+.who:hover{background:var(--soft)}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .logo{width:24px;height:29px}
 .who-t{min-width:0}
-.who-t b{display:block;font-family:var(--f-num);font-weight:800;font-size:19px;letter-spacing:.16em;line-height:1.1}
+.who-t b{display:block;font-weight:800;font-size:17px;line-height:1.2}
 .who-t span{font-size:12px;color:var(--muted)}
+.who-menu{right:0;left:auto;transform:none;min-width:220px}
+.who-menu button:disabled{opacity:.45;cursor:not-allowed}
 .round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .round:hover{background:var(--ink);color:var(--bg)}
 
@@ -130,6 +135,8 @@ button{font:inherit;color:inherit}
 .pct-lab{font-size:13px;color:var(--muted)}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--soft);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:500}
 .chip:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.danger{background:var(--red-bg);border-color:var(--red-line);color:var(--red);font-weight:600}
+.chip.danger:hover{background:var(--red);color:#fff;border-color:var(--red)}
 .bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ink);border-radius:inherit;transition:width .5s cubic-bezier(.2,.7,.2,1)}
 .list{list-style:none;margin:0;padding:0}
@@ -290,7 +297,6 @@ button{font:inherit;color:inherit}
 .auth-box h2{margin:0;font-size:20px}
 .auth-box p{margin:0;font-size:13px;color:var(--muted)}
 .top-acts{display:flex;align-items:center;gap:8px}
-.role-pill{font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
 .is-viewer .save,.is-viewer .edit,.is-viewer .del,.is-viewer .add,.is-viewer .rm,.is-viewer [data-n="note"]{display:none!important}
 .tlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;width:100%}
 .titem{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:right;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit}
@@ -357,6 +363,7 @@ button{font:inherit;color:inherit}
     <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16 M10 11v6 M14 11v6 M6 7l1 13h10l1-13 M9 7V4h6v3"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"/></symbol>
   </defs>
 </svg>
 
@@ -376,18 +383,29 @@ button{font:inherit;color:inherit}
 
 <div class="shell" dir="rtl" lang="ar" id="appShell" hidden>
   <header class="top">
-    <div class="who">
-      <span class="avatar"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></span>
-      <div class="who-t"><b>DUTCH</b><span>نظام إدارة المصنع</span></div>
+    <div class="who-wrap">
+      <button class="who" id="profileBtn" type="button" aria-expanded="false" aria-haspopup="menu">
+        <span class="avatar" id="profileAvatar"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></span>
+        <div class="who-t"><b id="profileName">DUTCH</b><span id="profileRole">نظام إدارة المصنع</span></div>
+      </button>
+      <div class="menu who-menu" id="profileMenu" role="menu" hidden>
+        <button type="button" role="menuitem" data-p="avatar">تغيير الصورة</button>
+        <button type="button" role="menuitem" data-p="name">تغيير اسم المستخدم</button>
+        <button type="button" role="menuitem" disabled>إضافة حساب جديد (قريباً)</button>
+        <button type="button" role="menuitem" disabled>نسخة احتياطية (قريباً)</button>
+      </div>
+      <input type="file" id="avatarInput" accept="image/*" hidden>
     </div>
     <div class="top-acts">
-      <span class="role-pill" id="rolePill"></span>
       <button class="round" id="trashBtn" type="button" aria-label="سلة المهملات" title="سلة المهملات">
         <svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>
       </button>
-      <button class="chip" id="signOutBtn" type="button">خروج</button>
       <button class="round" id="theme" type="button" aria-label="تبديل الوضع الفاتح والغامق">
         <svg class="ic" aria-hidden="true"><use id="themeUse" href="#i-sun"/></svg>
+      </button>
+      <button class="chip danger" id="signOutBtn" type="button">
+        <svg class="ic sm" aria-hidden="true"><use href="#i-logout"/></svg>
+        <span>خروج</span>
       </button>
     </div>
   </header>
@@ -2120,13 +2138,18 @@ button{font:inherit;color:inherit}
   };
   $('#trashBtn').addEventListener('click', function(){ openWin('سلة المهملات', 'i-trash'); });
 
+  function centerWin(el){
+    var w = parseFloat(el.style.width) || el.offsetWidth || 760;
+    var h = parseFloat(el.style.height) || el.offsetHeight || 500;
+    el.style.left = Math.max(8, Math.round((innerWidth - w) / 2)) + 'px';
+    el.style.top = Math.max(8, Math.round((innerHeight - h) / 2)) + 'px';
+  }
   function openWin(title, icon){
     if (wins[title]){ restoreWin(title); return; }
     var big = !!BUILDERS[title];
     var w = Math.min(big ? 940 : 760, innerWidth - 32), h = Math.min(big ? 720 : 500, innerHeight - 120);
-    var n = openCount++ % 6;
-    var left = Math.max(8, (innerWidth - w) / 2 - n * 28);
-    var top = Math.max(8, 84 + n * 28);
+    var left = Math.max(8, Math.round((innerWidth - w) / 2));
+    var top = Math.max(8, Math.round((innerHeight - h) / 2));
     var el = document.createElement('section');
     el.className = 'win'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', title);
     el.style.cssText = 'left:' + left + 'px;top:' + top + 'px;width:' + w + 'px;height:' + h + 'px';
@@ -2185,6 +2208,7 @@ button{font:inherit;color:inherit}
   function restoreWin(title){
     var rec = wins[title]; if (!rec) return;
     rec.min = false; rec.el.classList.remove('min');
+    if (!rec.max) centerWin(rec.el);
     focusWin(title);
   }
   function toggleMax(title){
@@ -2237,21 +2261,73 @@ button{font:inherit;color:inherit}
   syncTaskbar();
 
   /* ---------- auth bootstrap ---------- */
+  var USER_EMAIL = '';
+  function setAvatar(url){
+    $('#profileAvatar').innerHTML = url ? '<img src="' + url + '" alt="">' : '<svg class="logo" aria-hidden="true"><use href="#logo"/></svg>';
+  }
+  function closeProfileMenu(){
+    $('#profileMenu').hidden = true;
+    $('#profileBtn').setAttribute('aria-expanded', 'false');
+  }
+  $('#profileBtn').addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = $('#profileMenu').hidden;
+    $('#profileMenu').hidden = !open;
+    $('#profileBtn').setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.who-wrap')) closeProfileMenu();
+  });
+  $('#profileMenu').addEventListener('click', async function(e){
+    var btn = e.target.closest('button[data-p]'); if (!btn) return;
+    var act = btn.dataset.p;
+    closeProfileMenu();
+    if (act === 'avatar'){ $('#avatarInput').click(); return; }
+    if (act === 'name'){
+      var next = prompt('اكتب اسم المستخدم الجديد:', USER);
+      if (!next || !next.trim() || next.trim() === USER) return;
+      next = next.trim();
+      var res = await sb.from('app_users').update({ display_name: next }).ilike('email', USER_EMAIL);
+      if (res.error){ alert('تعذر حفظ الاسم: ' + res.error.message); return; }
+      USER = next;
+      $('#profileName').textContent = USER;
+    }
+  });
+  $('#avatarInput').addEventListener('change', function(){
+    var f = this.files && this.files[0]; this.value = '';
+    if (!f) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = async function(){
+      URL.revokeObjectURL(url);
+      var s = Math.min(160 / img.width, 160 / img.height, 1), w = Math.round(img.width * s), h = Math.round(img.height * s);
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      var dataUrl = c.toDataURL('image/jpeg', 0.82);
+      var res = await sb.from('app_users').update({ avatar_url: dataUrl }).ilike('email', USER_EMAIL);
+      if (res.error){ alert('تعذر حفظ الصورة: ' + res.error.message); return; }
+      setAvatar(dataUrl);
+    };
+    img.src = url;
+  });
+
   function authSay(t, cls){ var m = $('#authMsg'); m.textContent = t || ''; m.className = 'msg ' + (cls || ''); }
   function showAuth(){ $('#authGate').hidden = false; $('#appShell').hidden = true; }
   async function enterApp(session){
     var email = (session.user && session.user.email || '').toLowerCase();
-    var r = await sb.from('app_users').select('role,display_name').ilike('email', email).maybeSingle();
+    var r = await sb.from('app_users').select('role,display_name,avatar_url').ilike('email', email).maybeSingle();
     if (r.error || !r.data){
       await sb.auth.signOut();
       showAuth();
       authSay('الحساب ده غير مصرح له بالدخول للنظام.', 'err');
       return;
     }
+    USER_EMAIL = email;
     IS_EDITOR = r.data.role === 'editor';
     USER = r.data.display_name || email;
     document.body.classList.toggle('is-viewer', !IS_EDITOR);
-    $('#rolePill').textContent = IS_EDITOR ? 'محرر · ' + USER : 'مشاهدة فقط · ' + USER;
+    $('#profileName').textContent = USER;
+    $('#profileRole').textContent = IS_EDITOR ? 'محرر' : 'مشاهدة فقط';
+    setAvatar(r.data.avatar_url || '');
     $('#dbStatus').textContent = 'متصل بقاعدة البيانات الحقيقية · ' + (IS_EDITOR ? 'صلاحية تعديل كاملة' : 'وضع المشاهدة فقط');
     $('#authGate').hidden = true;
     $('#appShell').hidden = false;
