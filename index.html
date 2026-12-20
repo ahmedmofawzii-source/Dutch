@@ -7,8 +7,8 @@
 :root{
   --bg:#ECECEB; --card:#FFFFFF; --ink:#0B0B0B; --muted:#6C6C6A; --line:#E1E1DF; --soft:#F3F3F1; --bar:rgba(236,236,235,.88);
   --lime-bg:#B4F04E; --lime-fg:#0B0B0B; --lime-line:transparent; --lseg-bg:rgba(11,11,11,.1); --lseg-on-bg:#0B0B0B; --lseg-on-fg:#B4F04E;
-  --red:#D92D30; --red-bg:rgba(217,45,48,.08); --red-line:rgba(217,45,48,.22);
-  --yel:#8F6400; --yel-bg:rgba(245,190,0,.16); --yel-line:rgba(190,140,0,.3); --yel-solid:#FFC928;
+  --red:#D92D30; --red-bg:rgba(217,45,48,.08); --red-line:rgba(217,45,48,.22); --owe-bg:#FCF0F0;
+  --yel:#8F6400; --yel-bg:rgba(245,190,0,.16); --yel-line:rgba(190,140,0,.3); --yel-solid:#FFC928; --get-bg:#FDF5DB;
   --shadow:0 18px 40px -14px rgba(0,0,0,.28);
   --f-num:'Cairo','IBM Plex Sans Arabic',system-ui,sans-serif;
   --f-ui:'IBM Plex Sans Arabic','Cairo',system-ui,sans-serif;
@@ -18,8 +18,8 @@
   :root:not([data-theme="light"]){
     --bg:#111318; --card:#191D24; --ink:#F1F3F5; --muted:#949CA6; --line:#282E38; --soft:#212630; --bar:rgba(17,19,24,.90);
     --lime-bg:rgba(180,240,78,.13); --lime-fg:#BFF35A; --lime-line:rgba(180,240,78,.35); --lseg-bg:rgba(255,255,255,.07); --lseg-on-bg:#B4F04E; --lseg-on-fg:#0B0B0B;
-    --red:#FF7276; --red-bg:rgba(255,90,95,.14); --red-line:rgba(255,90,95,.34);
-    --yel:#FFD23F; --yel-bg:rgba(255,210,63,.12); --yel-line:rgba(255,210,63,.3);
+    --red:#FF7276; --red-bg:rgba(255,90,95,.14); --red-line:rgba(255,90,95,.34); --owe-bg:#2E2228;
+    --yel:#FFD23F; --yel-bg:rgba(255,210,63,.12); --yel-line:rgba(255,210,63,.3); --get-bg:#2D291C;
     --shadow:0 18px 40px -14px rgba(0,0,0,.65);
     color-scheme:dark;
   }
@@ -27,8 +27,8 @@
 :root[data-theme="dark"]{
   --bg:#111318; --card:#191D24; --ink:#F1F3F5; --muted:#949CA6; --line:#282E38; --soft:#212630; --bar:rgba(17,19,24,.90);
   --lime-bg:rgba(180,240,78,.13); --lime-fg:#BFF35A; --lime-line:rgba(180,240,78,.35); --lseg-bg:rgba(255,255,255,.07); --lseg-on-bg:#B4F04E; --lseg-on-fg:#0B0B0B;
-  --red:#FF7276; --red-bg:rgba(255,90,95,.14); --red-line:rgba(255,90,95,.34);
-  --yel:#FFD23F; --yel-bg:rgba(255,210,63,.12); --yel-line:rgba(255,210,63,.3);
+  --red:#FF7276; --red-bg:rgba(255,90,95,.14); --red-line:rgba(255,90,95,.34); --owe-bg:#2E2228;
+  --yel:#FFD23F; --yel-bg:rgba(255,210,63,.12); --yel-line:rgba(255,210,63,.3); --get-bg:#2D291C;
   --shadow:0 18px 40px -14px rgba(0,0,0,.65);
   color-scheme:dark;
 }
@@ -47,7 +47,7 @@ button{font:inherit;color:inherit}
 /* header */
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .who-wrap{position:relative;min-width:0}
-.who{display:flex;align-items:center;gap:12px;min-width:0;background:none;border:0;padding:4px;border-radius:18px;cursor:pointer;text-align:right}
+.who{display:flex;align-items:center;gap:12px;min-width:0;background:none;border:0;padding:4px 4px 4px 16px;border-radius:18px;cursor:pointer;text-align:right}
 .who:hover{background:var(--soft)}
 .avatar{width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none;overflow:hidden}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -55,8 +55,22 @@ button{font:inherit;color:inherit}
 .who-t{min-width:0}
 .who-t b{display:block;font-weight:800;font-size:17px;line-height:1.2}
 .who-t span{font-size:12px;color:var(--muted)}
-.who-menu{right:0;left:auto;transform:none;min-width:220px}
+.who-menu{right:0;left:auto;transform:none;min-width:240px}
 .who-menu button:disabled{opacity:.45;cursor:not-allowed}
+.who-season{padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.who-season .fld span{font-size:11px}
+.who-season .in{height:34px;font-size:13px}
+.preview-bar{background:#FFC928;color:#0B0B0B;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;border-bottom:1px solid rgba(0,0,0,.15);position:sticky;top:0;z-index:100;flex-wrap:wrap}
+.preview-bar .btn{height:34px;padding:0 16px;flex:none;font-size:13px}
+.sec-card{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.sec-card h4{margin:0;font-size:15px;font-weight:700}
+.sec-card p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.rad-list{display:flex;flex-direction:column;gap:8px}
+.rad-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;font-size:13px}
+.rad-opt input{margin-top:3px}
+.rad-opt b{display:block;font-size:14px}
+.rad-opt span{color:var(--muted);font-size:12px}
+.sum-box{font-size:13px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);line-height:1.6}
 .round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .round:hover{background:var(--ink);color:var(--bg)}
 
@@ -96,7 +110,7 @@ button{font:inherit;color:inherit}
 .c-profit .val{font-size:clamp(44px,6.4vw,68px);display:flex;align-items:baseline;gap:10px}
 .c-profit .val small{font-family:var(--f-ui);font-size:18px;font-weight:600;opacity:.75}
 .c-profit .note{font-size:13px;opacity:.7}
-.c-profit-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.c-profit-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1;flex-wrap:wrap}
 .cap-btn{border:1px solid var(--lseg-bg);background:var(--lseg-bg);color:inherit;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer}
 .cap-btn:hover{background:var(--lseg-on-bg);color:var(--lseg-on-fg)}
 .is-viewer .cap-btn{display:none!important}
@@ -104,17 +118,17 @@ button{font:inherit;color:inherit}
 .deco svg{width:100%;height:100%;fill:currentColor;stroke:none}
 
 /* owed / receivable */
-.c-owe{background:linear-gradient(var(--red-bg),var(--red-bg)),var(--card);border-color:var(--red-line)}
-.c-get{background:linear-gradient(var(--yel-bg),var(--yel-bg)),var(--card);border-color:var(--yel-line)}
+.c-owe{background:var(--owe-bg);border-color:var(--red-line)}
+.c-get{background:var(--get-bg);border-color:var(--yel-line)}
 .c-owe,.c-get{display:flex;flex-direction:column;gap:14px;justify-content:space-between}
 .head{display:flex;align-items:center;gap:12px}
 .head .ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
-.c-owe .ico{background:var(--red);color:#fff}
-.c-get .ico{background:var(--yel-solid);color:#0B0B0B}
+.c-owe .head .ico{background:var(--red);color:var(--owe-bg)}
+.c-get .head .ico{background:var(--yel-solid);color:var(--get-bg)}
 .head b{display:block;font-size:17px;font-weight:600;line-height:1.2}
-.head span{font-size:12px}
-.c-owe .head span{color:var(--red)}
-.c-get .head span{color:var(--yel)}
+.head div span{font-size:12px}
+.c-owe .head div span{color:var(--red)}
+.c-get .head div span{color:var(--yel)}
 .c-owe .val,.c-get .val{font-size:clamp(28px,3.4vw,40px)}
 .cur{font-family:var(--f-ui);font-size:13px;font-weight:500;color:var(--muted);margin-inline-start:6px}
 .foot{font-size:12px;color:var(--muted)}
@@ -194,6 +208,13 @@ button{font:inherit;color:inherit}
 .srow.big{border-top:1px solid var(--line);padding-top:10px;font-weight:600}
 .srow.big .num{font-size:28px}
 .srow .v{font-family:var(--f-num);font-weight:700;font-variant-numeric:tabular-nums}
+.srow.prof{padding-top:8px;border-top:1px dashed var(--line)}
+.srow.prof.is-hidden{border-top-color:transparent}
+.srow.prof .prof-wrap{display:inline-flex;align-items:center;gap:6px}
+.srow.prof .eye-btn{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,color .15s,opacity .15s}
+.srow.prof .eye-btn:hover{background:var(--soft);color:var(--ink)}
+.srow.prof.is-hidden .eye-btn{opacity:.4}
+.srow.prof.is-hidden .prof-lbl,.srow.prof.is-hidden .prof-val{display:none}
 .inv-acts{display:flex;flex-direction:column;gap:10px;align-items:stretch}
 .inv-acts .row2{display:flex;gap:10px;flex-wrap:wrap}
 .btn{height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;flex:1}
@@ -363,16 +384,20 @@ button{font:inherit;color:inherit}
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18 M10.6 10.6a2 2 0 0 0 2.8 2.8 M9.9 4.2A10.4 10.4 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-3.2 4.3 M6.6 6.6C4 8.5 2 12 2 12s3.5 6 10 6c1.6 0 3-.4 4.3-1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-backup" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3"/></symbol>
   </defs>
 </svg>
 
 <div class="auth-gate" id="authGate" dir="rtl" lang="ar">
   <div class="auth-box">
     <div class="who"><span class="avatar"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg></span><div class="who-t"><b>DUTCH</b><span>تسجيل الدخول لنظام المصنع</span></div></div>
-    <p id="authSub">سجل دخول بحساب Google أو بالإيميل وكلمة المرور.</p>
+    <p id="authSub">سجل دخول بحساب Google أو باسم المستخدم وكلمة المرور.</p>
     <button class="btn" id="googleBtn" type="button">الدخول بحساب Google</button>
     <form id="authForm" class="inv" autocomplete="on" novalidate>
-      <label class="fld" id="emailWrap"><span>البريد الإلكتروني</span><input class="in" id="authEmail" type="email" inputmode="email" placeholder="name@gmail.com" dir="ltr" required></label>
+      <label class="fld" id="emailWrap"><span>اسم المستخدم أو البريد الإلكتروني</span><input class="in" id="authEmail" type="text" autocomplete="username" placeholder="ahmed.morad أو name@gmail.com" dir="ltr" required></label>
       <label class="fld" id="passWrap"><span>كلمة المرور</span><input class="in" id="authPass" type="password" placeholder="••••••••" dir="ltr"></label>
       <div class="msg" id="authMsg" role="status"></div>
       <button class="btn ghost" id="authBtn" type="submit">دخول بكلمة المرور</button>
@@ -380,6 +405,10 @@ button{font:inherit;color:inherit}
   </div>
 </div>
 
+<div class="preview-bar" id="previewBar" hidden>
+  <span id="previewBannerTxt">وضع معاينة نسخة احتياطية — للعرض فقط ولا يؤثر على الموسم الحالي</span>
+  <button class="btn" id="previewCloseBtn" type="button">إغلاق المعاينة</button>
+</div>
 <div class="shell" dir="rtl" lang="ar" id="appShell" hidden>
   <header class="top">
     <div class="who-wrap">
@@ -388,10 +417,13 @@ button{font:inherit;color:inherit}
         <div class="who-t"><b id="profileName">DUTCH</b><span id="profileRole">نظام إدارة المصنع</span></div>
       </button>
       <div class="menu who-menu" id="profileMenu" role="menu" hidden>
+        <div class="who-season">
+          <label class="fld"><span>تاريخ بداية الموسم</span><input class="in" type="date" id="seasonDateIn"></label>
+        </div>
         <button type="button" role="menuitem" data-p="avatar">تغيير الصورة</button>
         <button type="button" role="menuitem" data-p="name">تغيير اسم المستخدم</button>
-        <button type="button" role="menuitem" disabled>إضافة حساب جديد (قريباً)</button>
-        <button type="button" role="menuitem" disabled>نسخة احتياطية (قريباً)</button>
+        <button type="button" role="menuitem" data-p="users" id="menuUsersBtn">إدارة الحسابات والصلاحيات</button>
+        <button type="button" role="menuitem" data-p="backup" id="menuBackupBtn">نسخة احتياطية والموسم</button>
       </div>
       <input type="file" id="avatarInput" accept="image/*" hidden>
     </div>
@@ -433,8 +465,9 @@ button{font:inherit;color:inherit}
 
     <section class="card c-profit" aria-label="الأرباح والسيولة">
       <div class="c-profit-top">
-        <div class="seg" role="tablist" aria-label="أرباح أو سيولة" id="profitTabs">
+        <div class="seg" role="tablist" aria-label="الأرباح والسيولة" id="profitTabs">
           <button role="tab" type="button" data-k="profit" aria-selected="true">أرباح</button>
+          <button role="tab" type="button" data-k="expected" aria-selected="false">ربح متوقع</button>
           <button role="tab" type="button" data-k="cash" aria-selected="false">سيولة</button>
         </div>
         <button class="cap-btn" id="capBtn" type="button" hidden>رأس المال: <span id="capVal">0</span> ج.م</button>
@@ -520,13 +553,18 @@ button{font:inherit;color:inherit}
   var SB_KEY = 'sb_publishable_gZD0uAxzvyo4UqQOwV_FNQ_AqaIHotB';
   var sb = window.supabase.createClient(SB_URL, SB_KEY);
   var IS_EDITOR = false;
+  var USER_ROLE = 'viewer';
+  var IS_PREVIEW = false;
+  var SEASON_START = '';
+  var RAW_DATA = null;
   var USER = 'مستخدم';
   var profitTab = 'profit';
 
   /* ---------- live data ---------- */
   var PROFIT = {
-    profit: { label: 'صافي الأرباح', value: 0, note: 'المقبوض من العملاء − المدفوع للموردين − المصروفات' },
-    cash:   { label: 'السيولة', value: 0, note: 'رأس المال + صافي الحركة النقدية' }
+    profit:   { label: 'صافي الأرباح',   value: 0, note: 'المقبوض من العملاء − المدفوع للموردين − المصروفات' },
+    expected: { label: 'الربح المتوقع', value: 0, note: 'إجمالي ربح فواتير المبيعات − المصروفات' },
+    cash:     { label: 'السيولة',       value: 0, note: 'رأس المال + صافي الحركة النقدية' }
   };
   var CAPITAL = 0;
   var ITEMS = [];
@@ -563,6 +601,32 @@ button{font:inherit;color:inherit}
       EXP_CATS.map(function(c){ return '<option>' + esc(c.n) + '</option>'; }).join('');
   }
 
+  function invoiceProfit(inv){
+    var sum = (inv.rows || []).reduce(function(a, r){
+      return a + ((+r.p || 0) - (BUY_PRICES[r.item] || 0)) * (+r.q || 0);
+    }, 0);
+    return sum - (+inv.disc || 0);
+  }
+  function refreshOpenViews(){
+    Object.keys(wins).forEach(function(k){ if (wins[k].el._refresh) wins[k].el._refresh(); });
+  }
+  async function syncPurchaseBuyPrices(names){
+    if (!names || !names.length) return;
+    var latest = {};
+    DB.buy.slice().sort(function(a, b){
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : a.no - b.no;
+    }).forEach(function(inv){
+      (inv.rows || []).forEach(function(r){ if (r.item) latest[r.item] = +r.p || 0; });
+    });
+    var ups = [];
+    names.forEach(function(name){
+      if (latest[name] === undefined || BUY_PRICES[name] === latest[name]) return;
+      BUY_PRICES[name] = latest[name];
+      ups.push(sb.from('items').update({ buy_price: latest[name] }).eq('name', name));
+    });
+    if (ups.length) await Promise.all(ups);
+  }
+
   function partyIdx(list, id){
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return i;
     return -1;
@@ -571,7 +635,7 @@ button{font:inherit;color:inherit}
   function recomputeBalancesAndDashboard(){
     CUSTOMERS.forEach(function(c){ c.b = +c.opening || 0; });
     SUPPLIERS.forEach(function(s){ s.b = +s.opening || 0; });
-    var totSale = 0, totBuy = 0, totRet = 0, totExp = 0, cashIn = 0, cashOut = 0;
+    var totSale = 0, totBuy = 0, totRet = 0, totExp = 0, cashIn = 0, cashOut = 0, expProfit = 0;
     var itemMap = {};
     ITEMS.forEach(function(it){ itemMap[it.n] = { n: it.n, bought: it.opening || 0, sold: 0 }; });
 
@@ -589,7 +653,7 @@ button{font:inherit;color:inherit}
     DB.sale.forEach(function(inv){
       var sub = inv.rows.reduce(function(a, r){ return a + r.q * r.p; }, 0);
       var net = sub - (inv.disc || 0), rem = net - (inv.paid || 0);
-      totSale += net; cashIn += (inv.paid || 0);
+      totSale += net; cashIn += (inv.paid || 0); expProfit += invoiceProfit(inv);
       if (CUSTOMERS[inv.party]) CUSTOMERS[inv.party].b += rem;
       inv.rows.forEach(function(r){
         if (!itemMap[r.item]) itemMap[r.item] = { n: r.item, bought: 0, sold: 0 };
@@ -600,7 +664,7 @@ button{font:inherit;color:inherit}
     RDB.sale.forEach(function(inv){
       var sub = inv.rows.reduce(function(a, r){ return a + r.q * r.p; }, 0);
       var net = sub - (inv.disc || 0), rem = net - (inv.paid || 0);
-      totRet += net; cashOut += (inv.paid || 0);
+      totRet += net; cashOut += (inv.paid || 0); expProfit -= invoiceProfit(inv);
       if (CUSTOMERS[inv.party]) CUSTOMERS[inv.party].b -= rem;
       inv.rows.forEach(function(r){
         if (!itemMap[r.item]) itemMap[r.item] = { n: r.item, bought: 0, sold: 0 };
@@ -648,52 +712,58 @@ button{font:inherit;color:inherit}
     countTo($('#totRet'), totRet);
     countTo($('#totExp'), totExp);
     PROFIT.profit.value = cashNet;
+    PROFIT.expected.value = expProfit - totExp;
     PROFIT.cash.value = CAPITAL + cashNet;
     PROFIT.cash.note = 'رأس المال (' + fmt(CAPITAL) + ' ج.م) + صافي الحركة النقدية';
     $('#capVal').textContent = fmt(CAPITAL);
     setProfit(profitTab);
+    refreshOpenViews();
 
     ITEMS = Object.keys(itemMap).map(function(k){
-      var x = itemMap[k];
-      return { n: x.n, sold: x.sold, left: Math.max(0, x.bought - x.sold), opening: (ITEMS.find(function(i){ return i.n === x.n; }) || {}).opening || 0 };
+      var x = itemMap[k], prev = ITEMS.find(function(i){ return i.n === x.n; }) || {};
+      return { id: prev.id, n: x.n, sold: x.sold, left: Math.max(0, x.bought - x.sold), opening: prev.opening || 0 };
     });
     renderStock();
   }
 
-  async function loadAll(){
-    var res = await Promise.all([
-      sb.from('parties').select('*').order('id'),
-      sb.from('items').select('*').order('id'),
-      sb.from('invoices').select('*').order('no'),
-      sb.from('payments').select('*').order('no'),
-      sb.from('app_settings').select('*').eq('key', 'capital').maybeSingle(),
-      sb.from('boxes').select('*').order('id'),
-      sb.from('expense_categories').select('*').order('id'),
-      sb.from('payment_methods').select('*').order('id'),
-      sb.from('expenses').select('*').order('no'),
-      sb.from('returns').select('*').order('no')
-    ]);
-    for (var i = 0; i < res.length; i++){ if (res[i].error) throw res[i].error; }
-    CAPITAL = (res[4].data && +res[4].data.value) || 0;
-    BOX_ROWS = res[5].data.map(function(b){ return { id: b.id, n: b.name, opening: +b.opening_balance || 0 }; });
+  function hydrateFromRaw(raw){
+    RAW_DATA = raw;
+    var settings = Array.isArray(raw.settings) ? raw.settings : [];
+    var capRow = settings.find(function(s){ return s.key === 'capital'; });
+    CAPITAL = capRow ? (+capRow.value || 0) : (+raw.capital || 0);
+    var seaRow = settings.find(function(s){ return s.key === 'season_start'; });
+    var rawSeason = (seaRow && seaRow.text_value) || raw.season_start || '';
+    var boxes = raw.boxes || [], cats = raw.expense_categories || [], methods = raw.payment_methods || [];
+    var parties = raw.parties || [], items = raw.items || [], invs = raw.invoices || [], pays = raw.payments || [];
+    var exps = raw.expenses || [], rets = raw.returns || [];
+
+    if (!rawSeason){
+      var allD = invs.concat(rets, exps, pays).map(function(r){ return r.date; }).filter(Boolean).sort();
+      rawSeason = allD[0] || today();
+    }
+    SEASON_START = rawSeason;
+    var sIn = $('#seasonDateIn');
+    if (sIn){ sIn.value = SEASON_START; sIn.disabled = !IS_EDITOR || IS_PREVIEW; }
+
+    BOX_ROWS = boxes.map(function(b){ return { id: b.id, n: b.name, opening: +b.opening_balance || 0 }; });
     BOXES = BOX_ROWS.map(function(b){ return b.n; });
     if (!BOXES.length) BOXES = ['خزنتي', 'خزنة الشريك'];
-    EXP_CATS = res[6].data.map(function(c){ return { id: c.id, n: c.name }; });
-    PAY_METHODS = res[7].data.map(function(m){ return { id: m.id, n: m.name, name: m.name, uses_box: !!m.uses_box }; });
+    EXP_CATS = cats.map(function(c){ return { id: c.id, n: c.name }; });
+    PAY_METHODS = methods.map(function(m){ return { id: m.id, n: m.name, name: m.name, uses_box: !!m.uses_box }; });
     CUSTOMERS.length = 0; SUPPLIERS.length = 0;
-    res[0].data.forEach(function(p){
+    parties.forEach(function(p){
       var obj = { id: p.id, n: p.name, opening: +p.opening_balance || 0, b: +p.opening_balance || 0 };
       if (p.kind === 'customer') CUSTOMERS.push(obj); else SUPPLIERS.push(obj);
     });
     ITEMS = []; PRICES = {}; BUY_PRICES = {};
-    res[1].data.forEach(function(it){
+    items.forEach(function(it){
       ITEMS.push({ id: it.id, n: it.name, sold: 0, left: it.opening_qty || 0, opening: it.opening_qty || 0 });
       PRICES[it.name] = +it.sale_price || 0;
       BUY_PRICES[it.name] = +it.buy_price || 0;
     });
     DB.sale.length = 0; DB.buy.length = 0; RDB.sale.length = 0; RDB.buy.length = 0; EDB.length = 0; TRASH.length = 0;
     MAX_NO = { sale: 1000, buy: 1000 }; MAX_RET_NO = { sale: 1000, buy: 1000 }; MAX_EXP_NO = 1000;
-    res[2].data.forEach(function(r){
+    invs.forEach(function(r){
       if (r.no > (MAX_NO[r.kind] || 1000)) MAX_NO[r.kind] = r.no;
       var plist = r.kind === 'sale' ? CUSTOMERS : SUPPLIERS;
       var rec = { _type: 'invoice', id: r.id, kind: r.kind, no: r.no, date: r.date, party: partyIdx(plist, r.party_id), box: r.box, disc: +r.disc || 0, paid: +r.paid || 0, note: r.note || '',
@@ -703,7 +773,7 @@ button{font:inherit;color:inherit}
       if (r.deleted_at) TRASH.push(rec);
       else DB[r.kind].push(rec);
     });
-    res[9].data.forEach(function(r){
+    rets.forEach(function(r){
       if (r.no > (MAX_RET_NO[r.kind] || 1000)) MAX_RET_NO[r.kind] = r.no;
       var plist = r.kind === 'sale' ? CUSTOMERS : SUPPLIERS;
       var rec = { _type: 'return', id: r.id, kind: r.kind, no: r.no, date: r.date, party: partyIdx(plist, r.party_id), box: r.box, disc: +r.disc || 0, paid: +r.paid || 0, note: r.note || '',
@@ -713,7 +783,7 @@ button{font:inherit;color:inherit}
       if (r.deleted_at) TRASH.push(rec);
       else RDB[r.kind].push(rec);
     });
-    res[8].data.forEach(function(r){
+    exps.forEach(function(r){
       if (r.no > MAX_EXP_NO) MAX_EXP_NO = r.no;
       var rec = { _type: 'expense', id: r.id, no: r.no, date: r.date, note: r.note || '',
         deleted_at: r.deleted_at || null, deleted_by: r.deleted_by || '',
@@ -724,7 +794,7 @@ button{font:inherit;color:inherit}
     });
     TRASH.sort(function(a, b){ return new Date(b.deleted_at) - new Date(a.deleted_at); });
     PDB.sup.length = 0; PDB.cus.length = 0;
-    res[3].data.forEach(function(r){
+    pays.forEach(function(r){
       var plist = r.kind === 'sup' ? SUPPLIERS : CUSTOMERS;
       var rec = { id: r.id, no: r.no, date: r.date, party: partyIdx(plist, r.party_id), note: r.note || '',
         rows: (r.rows || []).map(function(x){ return { rid: ++RID, method: x.method, box: x.box || '', amount: +x.amount }; }),
@@ -732,6 +802,27 @@ button{font:inherit;color:inherit}
       PDB[r.kind].push(rec);
     });
     recomputeBalancesAndDashboard();
+  }
+
+  async function loadAll(){
+    var res = await Promise.all([
+      sb.from('parties').select('*').order('id'),
+      sb.from('items').select('*').order('id'),
+      sb.from('invoices').select('*').order('no'),
+      sb.from('payments').select('*').order('no'),
+      sb.from('app_settings').select('*'),
+      sb.from('boxes').select('*').order('id'),
+      sb.from('expense_categories').select('*').order('id'),
+      sb.from('payment_methods').select('*').order('id'),
+      sb.from('expenses').select('*').order('no'),
+      sb.from('returns').select('*').order('no')
+    ]);
+    for (var i = 0; i < res.length; i++){ if (res[i].error) throw res[i].error; }
+    hydrateFromRaw({
+      parties: res[0].data, items: res[1].data, invoices: res[2].data, payments: res[3].data,
+      settings: res[4].data, boxes: res[5].data, expense_categories: res[6].data,
+      payment_methods: res[7].data, expenses: res[8].data, returns: res[9].data
+    });
   }
 
   /* ---------- profit tabs ---------- */
@@ -889,6 +980,9 @@ button{font:inherit;color:inherit}
           '<div class="srow"><span>الصافي</span><span class="v net">0</span></div>' +
           '<label class="srow"><span>' + paidLbl + '</span><input class="in paid" inputmode="decimal"></label>' +
           '<div class="srow big"><span>' + remLbl + '</span><span class="num rem">0</span></div>' +
+          (kind === 'sale' && !isReturn
+            ? '<div class="srow prof"><span class="prof-wrap"><button class="eye-btn" type="button" aria-label="إخفاء أو إظهار ربح الفاتورة" title="إخفاء / إظهار ربح الفاتورة" aria-pressed="false">' + use('i-eye', 'sm') + '</button><span class="prof-lbl">ربح الفاتورة</span></span><span class="v prof-val">0 ج.م</span></div>'
+            : '') +
         '</div>' +
         '<div class="side"><div class="fpill" hidden><span></span><button class="fx" type="button" aria-label="إلغاء الفلتر">' + use('i-close', 'sm') + '</button></div><div class="msg" role="status"></div></div>' +
       '</div>' +
@@ -1008,17 +1102,26 @@ button{font:inherit;color:inherit}
     }
 
     function calc(){
-      var sub = 0;
+      var sub = 0, prof = 0;
       $$('tr', tbody).forEach(function(tr){
-        var t = num($('.q', tr).value) * num($('.p', tr).value);
+        var item = $('.it', tr).value, q = num($('.q', tr).value), p = num($('.p', tr).value);
+        var t = q * p;
         $('.t', tr).textContent = fmt(t); sub += t;
+        if (item) prof += (p - (BUY_PRICES[item] || 0)) * q;
       });
       var disc = Math.min(Math.max(num($('.disc', el).value), 0), sub);
       var net = sub - disc, rem = net - num($('.paid', el).value);
       $('.sub', el).textContent = fmt(sub);
       $('.net', el).textContent = fmt(net);
       $('.rem', el).textContent = fmt(rem);
+      var pv = $('.prof-val', el);
+      if (pv){
+        var netProf = prof - disc;
+        pv.textContent = fmt(netProf) + ' ج.م';
+        pv.style.color = netProf < 0 ? 'var(--red)' : '';
+      }
     }
+    el._refresh = calc;
 
     function setMode(m){
       mode = m;
@@ -1073,6 +1176,7 @@ button{font:inherit;color:inherit}
           if (ins.error) throw ins.error;
           s.id = ins.data.id;
           list.push(s); draft = null; cur = -1;
+          if (kind === 'buy' && !isReturn) await syncPurchaseBuyPrices(s.rows.map(function(r){ return r.item; }));
           recomputeBalancesAndDashboard();
           loadForm(blank()); setMode('new');
           say('تم حفظ ' + docWord + ' رقم ' + s.no + ' في قاعدة البيانات.', 'ok');
@@ -1089,7 +1193,13 @@ button{font:inherit;color:inherit}
             history: serHist(s.history)
           }).eq('id', old.id).select('id').single();
           if (upd.error) throw upd.error;
-          list[cur] = s; recomputeBalancesAndDashboard();
+          list[cur] = s;
+          if (kind === 'buy' && !isReturn){
+            var touched = {};
+            (old.rows || []).concat(s.rows).forEach(function(r){ if (r.item) touched[r.item] = true; });
+            await syncPurchaseBuyPrices(Object.keys(touched));
+          }
+          recomputeBalancesAndDashboard();
           loadForm(s); setMode('view');
           say('تم حفظ التعديلات على رقم ' + s.no + '.', 'ok');
         }
@@ -1116,6 +1226,7 @@ button{font:inherit;color:inherit}
         TRASH.unshift(old);
         cur = -1;
         d.close();
+        if (kind === 'buy' && !isReturn) await syncPurchaseBuyPrices((old.rows || []).map(function(r){ return r.item; }));
         recomputeBalancesAndDashboard();
         if (wins['سلة المهملات'] && wins['سلة المهملات'].el._refresh) wins['سلة المهملات'].el._refresh();
         loadForm(blank()); setMode('new');
@@ -1155,21 +1266,22 @@ button{font:inherit;color:inherit}
     }
     function openAddItem(tr){
       if (!IS_EDITOR) return;
-      var d = openDlg('<h4>إضافة صنف جديد</h4><form class="adf" novalidate><label class="fld"><span>اسم الصنف</span><input class="in nm" maxlength="60"></label><label class="fld"><span>سعر البيع الافتراضي</span><input class="in pr" inputmode="decimal" value="0"></label><div class="msg err" role="alert"></div><div class="dlg-acts"><button class="btn" type="submit">إضافة</button><button class="btn ghost close" type="button">إلغاء</button></div></form>');
+      var d = openDlg('<h4>إضافة صنف جديد</h4><form class="adf" novalidate><label class="fld"><span>اسم الصنف</span><input class="in nm" maxlength="60"></label><label class="fld"><span>سعر الشراء</span><input class="in bp" inputmode="decimal" value="0"></label><label class="fld"><span>سعر البيع الافتراضي</span><input class="in pr" inputmode="decimal" value="0"></label><div class="msg err" role="alert"></div><div class="dlg-acts"><button class="btn" type="submit">إضافة</button><button class="btn ghost close" type="button">إلغاء</button></div></form>');
       var f = $('form', d.wrap);
       f.addEventListener('submit', async function(e){
         e.preventDefault();
-        var name = $('.nm', f).value.trim().replace(/\s+/g, ' '), price = num($('.pr', f).value), er = $('.err', f);
+        var name = $('.nm', f).value.trim().replace(/\s+/g, ' '), buyPrice = num($('.bp', f).value), price = num($('.pr', f).value), er = $('.err', f);
         if (!name){ er.textContent = 'اكتب اسم الصنف.'; return; }
         if (PRICES[name] !== undefined){ er.textContent = 'الصنف ده موجود قبل كده.'; return; }
-        var res = await sb.from('items').insert({ name: name, sale_price: price, buy_price: Math.round(price * 0.6), opening_qty: 0 }).select('id').single();
+        var res = await sb.from('items').insert({ name: name, sale_price: price, buy_price: buyPrice, opening_qty: 0 }).select('id').single();
         if (res.error){ er.textContent = res.error.message; return; }
         PRICES[name] = price;
+        BUY_PRICES[name] = buyPrice;
         ITEMS.push({ id: res.data.id, n: name, sold: 0, left: 0, opening: 0 });
         refreshItemSelects();
         $('.it', tr).value = name;
-        $('.p', tr).value = Math.round(price * K.factor);
-        d.close(); calc();
+        $('.p', tr).value = kind === 'buy' ? buyPrice : price;
+        d.close(); recomputeBalancesAndDashboard();
       });
     }
 
@@ -1260,7 +1372,9 @@ button{font:inherit;color:inherit}
       var tr = t.closest('tr');
       if (t.classList.contains('it') && tr){
         if (t.value === '__add_item'){ t.value = ''; openAddItem(tr); return; }
-        $('.p', tr).value = Math.round((PRICES[t.value] || 0) * K.factor);
+        $('.p', tr).value = kind === 'buy'
+          ? (BUY_PRICES[t.value] || Math.round((PRICES[t.value] || 0) * K.factor))
+          : (PRICES[t.value] || 0);
       }
       if (msg.classList.contains('err')) say('');
       calc();
@@ -1285,6 +1399,15 @@ button{font:inherit;color:inherit}
       var nx = fields[fields.indexOf(t) + 1];
       if (nx){ nx.focus(); if (nx.select && nx.tagName === 'INPUT') nx.select(); }
     });
+    var eyeBtn = $('.eye-btn', el);
+    if (eyeBtn){
+      eyeBtn.addEventListener('click', function(){
+        var row = eyeBtn.closest('.srow.prof');
+        var hid = row.classList.toggle('is-hidden');
+        eyeBtn.setAttribute('aria-pressed', String(hid));
+        $('use', eyeBtn).setAttribute('href', hid ? '#i-eye-off' : '#i-eye');
+      });
+    }
     $('.fx', el).addEventListener('click', function(){ applyFilter(null); });
     if (!deletedInv){
       $('.save', el).addEventListener('click', doSave);
@@ -1311,6 +1434,7 @@ button{font:inherit;color:inherit}
         TRASH = TRASH.filter(function(x){ return !(x.id === deletedInv.id && x._type === deletedInv._type); });
         list.push(deletedInv);
         list.sort(function(a, b){ return a.no - b.no; });
+        if (kind === 'buy' && !isReturn) await syncPurchaseBuyPrices((deletedInv.rows || []).map(function(r){ return r.item; }));
         recomputeBalancesAndDashboard();
         if (wins['سلة المهملات'] && wins['سلة المهملات'].el._refresh) wins['سلة المهملات'].el._refresh();
         closeWin(el.getAttribute('aria-label'));
@@ -1692,6 +1816,15 @@ button{font:inherit;color:inherit}
       var nx = fields[fields.indexOf(t) + 1];
       if (nx){ nx.focus(); if (nx.select && nx.tagName === 'INPUT') nx.select(); }
     });
+    var eyeBtn = $('.eye-btn', el);
+    if (eyeBtn){
+      eyeBtn.addEventListener('click', function(){
+        var row = eyeBtn.closest('.srow.prof');
+        var hid = row.classList.toggle('is-hidden');
+        eyeBtn.setAttribute('aria-pressed', String(hid));
+        $('use', eyeBtn).setAttribute('href', hid ? '#i-eye-off' : '#i-eye');
+      });
+    }
     $('.fx', el).addEventListener('click', function(){ applyFilter(null); });
     $('.save', el).addEventListener('click', doSave);
     $('.edit', el).addEventListener('click', function(){
@@ -2072,6 +2205,7 @@ button{font:inherit;color:inherit}
         }
       });
     }
+    el._refresh = draw;
     draw();
   }
 
@@ -2119,6 +2253,337 @@ button{font:inherit;color:inherit}
     draw();
   }
 
+  /* ---------- backup + season + user management ---------- */
+  function buildBackupData(fromDate, toDate){
+    var raw = RAW_DATA || {};
+    var inRange = function(r){
+      if (fromDate && r.date && r.date < fromDate) return false;
+      if (toDate && r.date && r.date > toDate) return false;
+      return true;
+    };
+    return {
+      version: 1,
+      app: 'DUTCH',
+      exported_at: new Date().toISOString(),
+      season_start: SEASON_START,
+      from: fromDate || SEASON_START || '',
+      to: toDate || today(),
+      capital: CAPITAL,
+      settings: raw.settings || [],
+      parties: raw.parties || [],
+      items: raw.items || [],
+      boxes: raw.boxes || [],
+      expense_categories: raw.expense_categories || [],
+      payment_methods: raw.payment_methods || [],
+      invoices: (raw.invoices || []).filter(inRange),
+      returns: (raw.returns || []).filter(inRange),
+      expenses: (raw.expenses || []).filter(inRange),
+      payments: (raw.payments || []).filter(inRange)
+    };
+  }
+  function downloadJson(filename, obj){
+    var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  }
+  function downloadAutoBackup(prefix){
+    var data = buildBackupData('', '');
+    downloadJson((prefix || 'dutch-auto-backup') + '-' + today() + '.json', data);
+  }
+
+  function mountBackup(el){
+    var body = $('.win-body', el), loaded = null;
+    body.classList.add('form');
+    body.innerHTML =
+      '<div class="inv">' +
+        '<div class="sec-card"><h4>1. تصدير نسخة احتياطية</h4><p>تنزيل كل التعريفات وحركات الفترة المحددة في ملف JSON.</p>' +
+          '<div class="inv-head" style="grid-template-columns:1fr 1fr">' +
+            '<label class="fld"><span>من تاريخ (بداية الموسم)</span><input class="in" type="date" id="bkFrom" value="' + esc(SEASON_START || today()) + '"></label>' +
+            '<label class="fld"><span>إلى تاريخ</span><input class="in" type="date" id="bkTo" value="' + esc(today()) + '"></label>' +
+          '</div>' +
+          '<button class="btn" id="bkExportBtn" type="button">تنزيل النسخة الاحتياطية</button>' +
+        '</div>' +
+        '<div class="sec-card"><h4>2. رفع ومعاينة نسخة قديمة</h4><p>لما ترفع ملف، بينزّل تلقائي نسخة أمان من الداتا الحالية الأول. المعاينة بتفتح في تاب جديدة للعرض فقط من غير ما تلمس الموسم الحالي.</p>' +
+          '<input class="in" type="file" id="bkFile" accept=".json,application/json" style="padding:8px 12px">' +
+          '<div class="sum-box" id="bkSummary" hidden></div>' +
+          '<div class="dlg-acts">' +
+            '<button class="btn" id="bkPreviewBtn" type="button" disabled>معاينة في تاب جديدة</button>' +
+            '<button class="btn danger" id="bkRestoreBtn" type="button" disabled>استعادة كاملة (استبدال الداتا)</button>' +
+          '</div>' +
+          '<div class="msg" id="bkMsg" role="status"></div>' +
+        '</div>' +
+        '<div class="sec-card"><h4>3. بدء موسم جديد (صيفي / شتوي)</h4><p>بيحتفظ بالعملاء والموردين والأصناف والخزن وبنود المصروفات وطرق الدفع، وينزّل أرشيف الموسم القديم قبل التصفير.</p>' +
+          '<div class="rad-list">' +
+            '<label class="rad-opt"><input type="radio" name="sMode" value="carry" checked><div><b>ترحيل الأرصدة المتبقية (موصى به)</b><span>أي مبلغ متبقي عند عميل أو لمورد يترحل تلقائي في رصيده الافتتاحي.</span></div></label>' +
+            '<label class="rad-opt"><input type="radio" name="sMode" value="zero"><div><b>تصفير أرصدة العملاء والموردين</b><span>تبدأ الموسم الجديد برصيد صفر للجميع بعد حفظ النسخة الاحتياطية.</span></div></label>' +
+          '</div>' +
+          '<button class="btn danger" id="newSeasonBtn" type="button">بدء موسم جديد</button>' +
+          '<div class="msg" id="nsMsg" role="status"></div>' +
+        '</div>' +
+      '</div>';
+
+    var bkMsg = $('#bkMsg', el), nsMsg = $('#nsMsg', el), sumBox = $('#bkSummary', el);
+    function bsay(t, cls){ bkMsg.innerHTML = t || ''; bkMsg.className = 'msg ' + (cls || ''); }
+    function nsay(t, cls){ nsMsg.textContent = t || ''; nsMsg.className = 'msg ' + (cls || ''); }
+
+    $('#bkExportBtn', el).addEventListener('click', function(){
+      var f = $('#bkFrom', el).value, t = $('#bkTo', el).value;
+      var payload = buildBackupData(f, t);
+      downloadJson('dutch-backup-' + (f || 'start') + '_to_' + (t || today()) + '.json', payload);
+      bsay('تم تنزيل النسخة الاحتياطية بنجاح.', 'ok');
+    });
+
+    $('#bkFile', el).addEventListener('change', function(){
+      var file = this.files && this.files[0];
+      loaded = null; sumBox.hidden = true;
+      $('#bkPreviewBtn', el).disabled = true;
+      $('#bkRestoreBtn', el).disabled = true;
+      bsay('');
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function(){
+        try {
+          var d = JSON.parse(reader.result);
+          if (!d || typeof d !== 'object' || !Array.isArray(d.parties) || !Array.isArray(d.items)) throw new Error('ملف غير مطابق لنسخ DUTCH.');
+          loaded = d;
+          sumBox.hidden = false;
+          sumBox.innerHTML =
+            '<b>ملف جاهز:</b> ' + esc(file.name) +
+            '<br>الفترة: ' + esc(d.from || d.season_start || '—') + ' ← ' + esc(d.to || '—') +
+            '<br>فواتير: ' + ((d.invoices || []).length) + ' · مرتجعات: ' + ((d.returns || []).length) +
+            ' · دفعات: ' + ((d.payments || []).length) + ' · مصروفات: ' + ((d.expenses || []).length) +
+            ' · أصناف: ' + ((d.items || []).length);
+          $('#bkPreviewBtn', el).disabled = false;
+          $('#bkRestoreBtn', el).disabled = !IS_EDITOR;
+        } catch(err){
+          bsay('تعذر قراءة الملف: ' + (err.message || err), 'err');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    $('#bkPreviewBtn', el).addEventListener('click', function(){
+      if (!loaded) return;
+      downloadAutoBackup('dutch-auto-backup');
+      var key = 'dutch_preview_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      try { localStorage.setItem(key, JSON.stringify(loaded)); }
+      catch(e){ bsay('حجم النسخة أكبر من مساحة التخزين المؤقت للمتصفح.', 'err'); return; }
+      var url = location.pathname + '?preview=' + encodeURIComponent(key);
+      var w = window.open(url, '_blank');
+      if (w) bsay('تم حفظ نسخة أمان وفتح المعاينة في تاب جديدة.', 'ok');
+      else bsay('تم حفظ نسخة أمان. المتصفح منع الفتح التلقائي: <a href="' + esc(url) + '" target="_blank" style="text-decoration:underline;font-weight:700">اضغط هنا لفتح تاب المعاينة</a>', 'ok');
+    });
+
+    $('#bkRestoreBtn', el).addEventListener('click', function(){
+      if (!IS_EDITOR || !loaded) return;
+      var wrap = document.createElement('div'); wrap.className = 'dlg-wrap';
+      wrap.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><h4>تأكيد استبدال قاعدة البيانات</h4><p style="margin:0;color:var(--muted);font-size:13px">هيتم تنزيل نسخة أمان من الداتا الحالية الأول، وبعدها استبدال كل البيانات بالملف المرفوع.</p><div class="dlg-acts"><button class="btn danger yes" type="button">تأكيد الاستعادة</button><button class="btn ghost close" type="button">إلغاء</button></div></div>';
+      el.appendChild(wrap);
+      var close = function(){ wrap.remove(); };
+      wrap.addEventListener('click', function(e){ if (e.target === wrap || e.target.closest('.close')) close(); });
+      $('.yes', wrap).addEventListener('click', async function(){
+        this.disabled = true;
+        downloadAutoBackup('dutch-before-restore');
+        try {
+          var clr = ['invoices', 'returns', 'expenses', 'payments', 'items', 'parties', 'boxes', 'expense_categories', 'payment_methods'];
+          for (var i = 0; i < clr.length; i++){
+            var del = await sb.from(clr[i]).delete().gt('id', 0);
+            if (del.error) throw del.error;
+          }
+          if ((loaded.boxes || []).length){
+            var rB = await sb.from('boxes').insert(loaded.boxes.map(function(b){ return { name: b.name, opening_balance: +b.opening_balance || 0 }; }));
+            if (rB.error) throw rB.error;
+          }
+          if ((loaded.expense_categories || []).length){
+            var rC = await sb.from('expense_categories').insert(loaded.expense_categories.map(function(c){ return { name: c.name }; }));
+            if (rC.error) throw rC.error;
+          }
+          if ((loaded.payment_methods || []).length){
+            var rM = await sb.from('payment_methods').insert(loaded.payment_methods.map(function(m){ return { name: m.name, uses_box: !!m.uses_box }; }));
+            if (rM.error) throw rM.error;
+          }
+          if ((loaded.items || []).length){
+            var rI = await sb.from('items').insert(loaded.items.map(function(it){ return { name: it.name, sale_price: +it.sale_price || 0, buy_price: +it.buy_price || 0, opening_qty: +it.opening_qty || 0 }; }));
+            if (rI.error) throw rI.error;
+          }
+          var pMap = {};
+          if ((loaded.parties || []).length){
+            var pRows = loaded.parties.map(function(p){ return { kind: p.kind, name: p.name, opening_balance: +p.opening_balance || 0 }; });
+            var rP = await sb.from('parties').insert(pRows).select('id');
+            if (rP.error) throw rP.error;
+            loaded.parties.forEach(function(oldP, idx){ if (rP.data[idx]) pMap[oldP.id] = rP.data[idx].id; });
+          }
+          if ((loaded.invoices || []).length){
+            var rInv = await sb.from('invoices').insert(loaded.invoices.map(function(x){
+              return { kind: x.kind, no: x.no, date: x.date, party_id: pMap[x.party_id] || x.party_id, box: x.box, disc: +x.disc || 0, paid: +x.paid || 0, note: x.note || '', rows: x.rows || [], history: x.history || [], deleted_at: x.deleted_at || null, deleted_by: x.deleted_by || null };
+            }));
+            if (rInv.error) throw rInv.error;
+          }
+          if ((loaded.returns || []).length){
+            var rRet = await sb.from('returns').insert(loaded.returns.map(function(x){
+              return { kind: x.kind, no: x.no, date: x.date, party_id: pMap[x.party_id] || x.party_id, box: x.box, disc: +x.disc || 0, paid: +x.paid || 0, note: x.note || '', rows: x.rows || [], history: x.history || [], deleted_at: x.deleted_at || null, deleted_by: x.deleted_by || null };
+            }));
+            if (rRet.error) throw rRet.error;
+          }
+          if ((loaded.expenses || []).length){
+            var rExp = await sb.from('expenses').insert(loaded.expenses.map(function(x){
+              return { no: x.no, date: x.date, note: x.note || '', rows: x.rows || [], history: x.history || [], deleted_at: x.deleted_at || null, deleted_by: x.deleted_by || null };
+            }));
+            if (rExp.error) throw rExp.error;
+          }
+          if ((loaded.payments || []).length){
+            var rPay = await sb.from('payments').insert(loaded.payments.map(function(x){
+              return { kind: x.kind, no: x.no, date: x.date, party_id: pMap[x.party_id] || x.party_id, note: x.note || '', rows: x.rows || [], history: x.history || [] };
+            }));
+            if (rPay.error) throw rPay.error;
+          }
+          await sb.from('app_settings').upsert({ key: 'capital', value: +loaded.capital || 0 }, { onConflict: 'key' });
+          if (loaded.season_start) await sb.from('app_settings').upsert({ key: 'season_start', value: 0, text_value: loaded.season_start }, { onConflict: 'key' });
+          await loadAll();
+          close();
+          bsay('تمت استعادة قاعدة البيانات بالكامل.', 'ok');
+        } catch(err){
+          close();
+          bsay('خطأ في الاستعادة: ' + (err.message || err), 'err');
+        }
+      });
+    });
+
+    $('#newSeasonBtn', el).addEventListener('click', function(){
+      if (!IS_EDITOR) return;
+      var carry = $('input[name="sMode"]:checked', el).value === 'carry';
+      var wrap = document.createElement('div'); wrap.className = 'dlg-wrap';
+      wrap.innerHTML = '<div class="dlg" role="dialog" aria-modal="true"><h4>تأكيد بدء موسم جديد</h4><p style="margin:0;color:var(--muted);font-size:13px">هيتم تنزيل نسخة أرشيف كاملة للموسم الحالي الأول، وبعدين مسح الفواتير والمرتجعات والدفعات والمصروفات، مع ' + (carry ? 'ترحيل الأرصدة المتبقية كرصيد افتتاحي.' : 'تصفير جميع الأرصدة.') + '</p><div class="dlg-acts"><button class="btn danger yes" type="button">تأكيد وبدء الموسم</button><button class="btn ghost close" type="button">إلغاء</button></div></div>';
+      el.appendChild(wrap);
+      var close = function(){ wrap.remove(); };
+      wrap.addEventListener('click', function(e){ if (e.target === wrap || e.target.closest('.close')) close(); });
+      $('.yes', wrap).addEventListener('click', async function(){
+        this.disabled = true;
+        downloadAutoBackup('dutch-season-archive-' + (SEASON_START || today()));
+        var snaps = CUSTOMERS.concat(SUPPLIERS).map(function(p){ return { id: p.id, bal: carry ? Math.round((p.b || 0) * 100) / 100 : 0 }; });
+        try {
+          var clr = ['invoices', 'returns', 'expenses', 'payments'];
+          for (var i = 0; i < clr.length; i++){
+            var del = await sb.from(clr[i]).delete().gt('id', 0);
+            if (del.error) throw del.error;
+          }
+          for (var j = 0; j < snaps.length; j++){
+            var u = await sb.from('parties').update({ opening_balance: snaps[j].bal }).eq('id', snaps[j].id);
+            if (u.error) throw u.error;
+          }
+          await sb.from('app_settings').upsert({ key: 'season_start', value: 0, text_value: today() }, { onConflict: 'key' });
+          await loadAll();
+          $('#bkFrom', el).value = SEASON_START;
+          close();
+          nsay('تم بدء الموسم الجديد بنجاح وتحديث تاريخ بداية الموسم.', 'ok');
+        } catch(err){
+          close();
+          nsay('خطأ: ' + (err.message || err), 'err');
+        }
+      });
+    });
+  }
+
+  function mountUsers(el){
+    var body = $('.win-body', el);
+    body.classList.add('form');
+    body.innerHTML =
+      '<div class="inv">' +
+        '<div class="sec-card"><h4>الحسابات الحالية والصلاحيات</h4>' +
+          '<div class="tbl"><table><thead><tr><th>الاسم</th><th>اسم المستخدم / الإيميل</th><th>الصلاحية</th><th style="width:60px"></th></tr></thead><tbody id="uList"></tbody></table></div>' +
+          '<div class="msg" id="uListMsg" role="status"></div>' +
+        '</div>' +
+        '<form class="sec-card" id="uAddForm" novalidate><h4>إضافة حساب جديد</h4>' +
+          '<div class="inv-head" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">' +
+            '<label class="fld"><span>اسم المستخدم (بدون @ عادي)</span><input class="in" id="nuUser" dir="ltr" placeholder="ahmed.mohamed.morad" required></label>' +
+            '<label class="fld"><span>الاسم المعروض (اختياري)</span><input class="in" id="nuName" placeholder="أحمد مراد"></label>' +
+            '<label class="fld"><span>كلمة المرور</span><input class="in" id="nuPass" type="password" dir="ltr" placeholder="6 حروف/أرقام على الأقل" required></label>' +
+            '<label class="fld"><span>الصلاحية</span><select class="in" id="nuRole"><option value="viewer">عرض فقط</option><option value="editor">عرض وتعديل</option><option value="reports">استخراج تقارير</option></select></label>' +
+          '</div>' +
+          '<div class="msg" id="uAddMsg" role="status"></div>' +
+          '<button class="btn" id="uAddBtn" type="submit">إنشاء الحساب</button>' +
+        '</form>' +
+      '</div>';
+
+    var uBody = $('#uList', el), lMsg = $('#uListMsg', el), aMsg = $('#uAddMsg', el);
+    function lsay(t, cls){ lMsg.textContent = t || ''; lMsg.className = 'msg ' + (cls || ''); }
+    function asay(t, cls){ aMsg.textContent = t || ''; aMsg.className = 'msg ' + (cls || ''); }
+    async function callFn(payload){
+      var res = await sb.functions.invoke('manage-users', { body: payload });
+      if (res.error) throw new Error(res.error.message || 'فشل الاتصال بالخادم');
+      if (res.data && res.data.error) throw new Error(res.data.error);
+      return res.data;
+    }
+    async function refreshList(){
+      uBody.innerHTML = '<tr><td colspan="4" style="color:var(--muted)">جاري التحميل…</td></tr>';
+      try {
+        var data = await callFn({ action: 'list' }), self = data.self || '';
+        uBody.innerHTML = (data.users || []).map(function(u){
+          var isSelf = u.email.toLowerCase() === self;
+          var shownId = u.email.endsWith('@dutch.app') ? u.email.slice(0, -10) : u.email;
+          return '<tr data-email="' + esc(u.email) + '">' +
+            '<td><b>' + esc(u.display_name || shownId) + '</b></td>' +
+            '<td dir="ltr" style="text-align:right;font-size:13px">' + esc(shownId) + (isSelf ? ' (أنت)' : '') + '</td>' +
+            '<td><select class="in u-role" ' + (isSelf ? 'disabled' : '') + '>' +
+              '<option value="viewer"' + (u.role === 'viewer' ? ' selected' : '') + '>عرض فقط</option>' +
+              '<option value="editor"' + (u.role === 'editor' ? ' selected' : '') + '>عرض وتعديل</option>' +
+              '<option value="reports"' + (u.role === 'reports' ? ' selected' : '') + '>استخراج تقارير</option>' +
+            '</select></td>' +
+            '<td>' + (isSelf ? '' : '<button class="rm u-del" type="button" aria-label="حذف الحساب">' + use('i-close', 'sm') + '</button>') + '</td>' +
+          '</tr>';
+        }).join('');
+      } catch(err){
+        uBody.innerHTML = '';
+        lsay('خطأ: ' + (err.message || err), 'err');
+      }
+    }
+
+    uBody.addEventListener('change', async function(e){
+      var sel = e.target.closest('.u-role'); if (!sel) return;
+      var email = sel.closest('tr').dataset.email;
+      lsay('');
+      try {
+        await callFn({ action: 'update_role', email: email, role: sel.value });
+        lsay('تم تحديث الصلاحية بنجاح.', 'ok');
+      } catch(err){
+        lsay('خطأ: ' + (err.message || err), 'err');
+        refreshList();
+      }
+    });
+    uBody.addEventListener('click', async function(e){
+      var btn = e.target.closest('.u-del'); if (!btn) return;
+      var email = btn.closest('tr').dataset.email;
+      if (!confirm('تأكيد حذف الحساب ' + email + '؟')) return;
+      try {
+        await callFn({ action: 'delete', email: email });
+        lsay('تم حذف الحساب.', 'ok');
+        refreshList();
+      } catch(err){ lsay('خطأ: ' + (err.message || err), 'err'); }
+    });
+    $('#uAddForm', el).addEventListener('submit', async function(e){
+      e.preventDefault();
+      var btn = $('#uAddBtn', el); btn.disabled = true; asay('');
+      try {
+        await callFn({
+          action: 'create',
+          username: $('#nuUser', el).value.trim(),
+          display_name: $('#nuName', el).value.trim(),
+          password: $('#nuPass', el).value,
+          role: $('#nuRole', el).value
+        });
+        $('#nuUser', el).value = ''; $('#nuName', el).value = ''; $('#nuPass', el).value = '';
+        asay('تم إنشاء الحساب بنجاح.', 'ok');
+        refreshList();
+      } catch(err){
+        asay(err.message || err, 'err');
+      } finally { btn.disabled = false; }
+    });
+    refreshList();
+  }
+
   var BUILDERS = {
     'تعريف الأصناف': function(el){ mountCatalog(el, 'تعريف الأصناف'); },
     'تعريف العملاء': function(el){ mountCatalog(el, 'تعريف العملاء'); },
@@ -2133,7 +2598,9 @@ button{font:inherit;color:inherit}
     'المصروفات': function(el){ mountExpense(el); },
     'دفعات موردين': function(el){ mountPayment(el, 'sup'); },
     'دفعات عملاء': function(el){ mountPayment(el, 'cus'); },
-    'سلة المهملات': mountTrash
+    'سلة المهملات': mountTrash,
+    'نسخة احتياطية والموسم': mountBackup,
+    'إدارة الحسابات والصلاحيات': mountUsers
   };
   $('#trashBtn').addEventListener('click', function(){ openWin('سلة المهملات', 'i-trash'); });
 
@@ -2277,10 +2744,20 @@ button{font:inherit;color:inherit}
   document.addEventListener('click', function(e){
     if (!e.target.closest('.who-wrap')) closeProfileMenu();
   });
+  $('#seasonDateIn').addEventListener('change', async function(){
+    if (!IS_EDITOR || IS_PREVIEW || !this.value) return;
+    var val = this.value;
+    var res = await sb.from('app_settings').upsert({ key: 'season_start', value: 0, text_value: val }, { onConflict: 'key' });
+    if (res.error){ alert('تعذر حفظ تاريخ بداية الموسم: ' + res.error.message); this.value = SEASON_START; return; }
+    SEASON_START = val;
+  });
   $('#profileMenu').addEventListener('click', async function(e){
     var btn = e.target.closest('button[data-p]'); if (!btn) return;
     var act = btn.dataset.p;
     closeProfileMenu();
+    if (act === 'users' && IS_EDITOR && !IS_PREVIEW){ openWin('إدارة الحسابات والصلاحيات', 'i-users'); return; }
+    if (act === 'backup' && IS_EDITOR && !IS_PREVIEW){ openWin('نسخة احتياطية والموسم', 'i-backup'); return; }
+    if (IS_PREVIEW) return;
     if (act === 'avatar'){ $('#avatarInput').click(); return; }
     if (act === 'name'){
       var next = prompt('اكتب اسم المستخدم الجديد:', USER);
@@ -2294,7 +2771,7 @@ button{font:inherit;color:inherit}
   });
   $('#avatarInput').addEventListener('change', function(){
     var f = this.files && this.files[0]; this.value = '';
-    if (!f) return;
+    if (!f || IS_PREVIEW) return;
     var img = new Image(), url = URL.createObjectURL(f);
     img.onload = async function(){
       URL.revokeObjectURL(url);
@@ -2311,6 +2788,8 @@ button{font:inherit;color:inherit}
 
   function authSay(t, cls){ var m = $('#authMsg'); m.textContent = t || ''; m.className = 'msg ' + (cls || ''); }
   function showAuth(){ $('#authGate').hidden = false; $('#appShell').hidden = true; }
+  var ROLE_LABELS = { editor: 'محرر', viewer: 'مشاهدة فقط', reports: 'استخراج تقارير' };
+  var ROLE_STATUS = { editor: 'صلاحية تعديل كاملة', viewer: 'وضع المشاهدة فقط', reports: 'صلاحية استخراج تقارير (عرض فقط)' };
   async function enterApp(session){
     var email = (session.user && session.user.email || '').toLowerCase();
     var r = await sb.from('app_users').select('role,display_name,avatar_url').ilike('email', email).maybeSingle();
@@ -2321,13 +2800,16 @@ button{font:inherit;color:inherit}
       return;
     }
     USER_EMAIL = email;
-    IS_EDITOR = r.data.role === 'editor';
+    USER_ROLE = r.data.role || 'viewer';
+    IS_EDITOR = USER_ROLE === 'editor';
     USER = r.data.display_name || email;
     document.body.classList.toggle('is-viewer', !IS_EDITOR);
+    $('#menuUsersBtn').hidden = !IS_EDITOR;
+    $('#menuBackupBtn').hidden = !IS_EDITOR;
     $('#profileName').textContent = USER;
-    $('#profileRole').textContent = IS_EDITOR ? 'محرر' : 'مشاهدة فقط';
+    $('#profileRole').textContent = ROLE_LABELS[USER_ROLE] || 'مشاهدة فقط';
     setAvatar(r.data.avatar_url || '');
-    $('#dbStatus').textContent = 'متصل بقاعدة البيانات الحقيقية · ' + (IS_EDITOR ? 'صلاحية تعديل كاملة' : 'وضع المشاهدة فقط');
+    $('#dbStatus').textContent = 'متصل بقاعدة البيانات الحقيقية · ' + (ROLE_STATUS[USER_ROLE] || 'وضع المشاهدة فقط');
     $('#authGate').hidden = true;
     $('#appShell').hidden = false;
     try { await loadAll(); }
@@ -2342,9 +2824,10 @@ button{font:inherit;color:inherit}
     e.preventDefault();
     var btn = $('#authBtn'); btn.disabled = true; authSay('');
     try {
-      var em = $('#authEmail').value.trim().toLowerCase();
+      var em = $('#authEmail').value.trim().toLowerCase().replace(/\s+/g, '');
       var pw = $('#authPass').value;
-      if (!em || em.indexOf('@') < 1){ authSay('اكتب إيميل صحيح.', 'err'); return; }
+      if (!em){ authSay('اكتب اسم المستخدم أو الإيميل.', 'err'); return; }
+      if (em.indexOf('@') === -1) em += '@dutch.app';
       if (!pw){ authSay('اكتب كلمة المرور.', 'err'); return; }
       var res = await sb.auth.signInWithPassword({ email: em, password: pw });
       if (res.error) throw res.error;
@@ -2354,17 +2837,56 @@ button{font:inherit;color:inherit}
     } finally { btn.disabled = false; }
   });
   $('#signOutBtn').addEventListener('click', async function(){
+    if (IS_PREVIEW){ window.close(); return; }
     await sb.auth.signOut();
     Object.keys(wins).slice().forEach(closeWin);
     showAuth();
   });
-  sb.auth.onAuthStateChange(function(ev, session){
-    if (ev === 'SIGNED_IN' && session && !$('#authGate').hidden) enterApp(session);
+  $('#previewCloseBtn').addEventListener('click', function(){
+    window.close();
+    setTimeout(function(){ alert('تقدر تقفل التاب دي من فوق للرجوع للموسم الحالي.'); }, 200);
   });
-  sb.auth.getSession().then(function(r){
-    if (r.data && r.data.session) enterApp(r.data.session);
-    else showAuth();
-  });
+
+  var previewKey = new URLSearchParams(location.search).get('preview');
+  if (previewKey){
+    var pRaw = localStorage.getItem(previewKey);
+    if (pRaw){
+      try { sessionStorage.setItem('dutch_preview_' + previewKey, pRaw); } catch(e){}
+      localStorage.removeItem(previewKey);
+    } else {
+      pRaw = sessionStorage.getItem('dutch_preview_' + previewKey);
+    }
+    if (pRaw){
+      try {
+        var pData = JSON.parse(pRaw);
+        IS_PREVIEW = true; IS_EDITOR = false; USER_ROLE = 'viewer'; USER = 'معاينة';
+        document.title = 'معاينة نسخة احتياطية — DUTCH';
+        document.body.classList.add('is-viewer', 'is-preview');
+        $('#previewBar').hidden = false;
+        $('#previewBannerTxt').textContent = 'معاينة نسخة احتياطية · الفترة: ' + (pData.from || pData.season_start || '—') + ' إلى ' + (pData.to || '—') + ' · عرض فقط ولا تؤثر على الموسم الحالي';
+        $('#menuUsersBtn').hidden = true;
+        $('#menuBackupBtn').hidden = true;
+        $('#profileName').textContent = 'نسخة احتياطية';
+        $('#profileRole').textContent = 'وضع المعاينة فقط';
+        $('#signOutBtn').hidden = true;
+        $('#dbStatus').textContent = 'معاينة نسخة احتياطية (غير متصل بقاعدة البيانات الحية)';
+        $('#authGate').hidden = true;
+        $('#appShell').hidden = false;
+        hydrateFromRaw(pData);
+      } catch(e){ showAuth(); authSay('تعذر فتح النسخة الاحتياطية للمعاينة.', 'err'); }
+    } else {
+      showAuth();
+      authSay('انتهت جلسة المعاينة، ارفع الملف مرة تانية من الموسم الحالي.', 'err');
+    }
+  } else {
+    sb.auth.onAuthStateChange(function(ev, session){
+      if (ev === 'SIGNED_IN' && session && !$('#authGate').hidden) enterApp(session);
+    });
+    sb.auth.getSession().then(function(r){
+      if (r.data && r.data.session) enterApp(r.data.session);
+      else showAuth();
+    });
+  }
 })();
 </script>
 
